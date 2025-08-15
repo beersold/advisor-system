@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <h1>ระบบนัดพบอาจารย์ที่ปรึกษา</h1>
+  <p class="lead">จัดการนัดหมาย ส่งเอกสาร และติดตามโครงงานจบในระบบเดียว</p>
+  <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">เข้าสู่ระบบ</a>
+  <a href="{{ url_for('register') }}" class="btn btn-outline-secondary btn-lg ms-2">สมัครสมาชิก</a>
+</div>
+{% endblock %}

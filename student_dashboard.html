@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">แดชบอร์ดนักศึกษา</h3>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">สร้างนัดหมาย</div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('appointments') }}">
+          <div class="mb-2">
+            <label class="form-label">รหัสโครงงาน (project_id)</label>
+            <input type="number" name="project_id" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">รหัสอาจารย์ (advisor_id)</label>
+            <input type="number" name="advisor_id" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">วันเวลา</label>
+            <input type="datetime-local" name="date" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">หมายเหตุ</label>
+            <input type="text" name="note" class="form-control">
+          </div>
+          <button class="btn btn-primary">บันทึกนัดหมาย</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">อัปโหลดเอกสาร</div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('documents') }}" enctype="multipart/form-data">
+          <div class="mb-2">
+            <label class="form-label">รหัสโครงงาน (project_id)</label>
+            <input type="number" name="project_id" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">บทที่</label>
+            <input type="text" name="chapter" class="form-control" placeholder="บทที่ 1" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">อัปโหลดไฟล์</label>
+            <input type="file" name="file" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">หรือใส่ลิงก์ (Google Drive / GitHub)</label>
+            <input type="url" name="file_link" class="form-control" placeholder="https://...">
+          </div>
+          <button class="btn btn-success">อัปโหลด</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4">
+<h5>นัดหมายของฉัน</h5>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>โครงงาน</th><th>อาจารย์</th><th>วันเวลา</th><th>สถานะ</th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.project_id }}</td>
+      <td>{{ a.advisor_id }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h5>เอกสารที่อัปโหลด</h5>
+<table class="table table-bordered">
+  <thead><tr><th>เวลา</th><th>โครงงาน</th><th>บทที่</th><th>ไฟล์</th><th>ลิงก์</th></tr></thead>
+  <tbody>
+  {% for d in documents %}
+    <tr>
+      <td>{{ d.uploaded_at }}</td>
+      <td>{{ d.project_id }}</td>
+      <td>{{ d.chapter }}</td>
+      <td>{% if d.file_path %}<a href="{{ url_for('uploaded_file', filename=d.file_path) }}">ดาวน์โหลด</a>{% else %}-{% endif %}</td>
+      <td>{% if d.file_link %}<a href="{{ d.file_link }}" target="_blank">เปิดลิงก์</a>{% else %}-{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

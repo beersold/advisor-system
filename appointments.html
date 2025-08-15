@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">นัดหมาย</h3>
+{% if current_user.role == 'student' %}
+<div class="card mb-3">
+  <div class="card-header">สร้างนัดหมายใหม่</div>
+  <div class="card-body">
+    <form method="post">
+      <div class="row g-2">
+        <div class="col-md-3"><input class="form-control" type="number" name="project_id" placeholder="project_id" required></div>
+        <div class="col-md-3"><input class="form-control" type="number" name="advisor_id" placeholder="advisor_id" required></div>
+        <div class="col-md-3"><input class="form-control" type="datetime-local" name="date" required></div>
+        <div class="col-md-3"><input class="form-control" type="text" name="note" placeholder="หมายเหตุ"></div>
+      </div>
+      <button class="btn btn-primary mt-2">บันทึกนัดหมาย</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>โครงงาน</th><th>นักศึกษา</th><th>อาจารย์</th><th>วันเวลา</th><th>สถานะ</th>{% if current_user.role != 'student' %}<th>ดำเนินการ</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.project_id }}</td>
+      <td>{{ a.student_id }}</td>
+      <td>{{ a.advisor_id }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.status }}</td>
+      {% if current_user.role in ['advisor', 'admin'] %}
+      <td>
+        <form method="post" action="{{ url_for('appointment_status', ap_id=a.id, action='confirm') }}" class="d-inline">
+          <button class="btn btn-sm btn-success">ยืนยัน</button>
+        </form>
+        <form method="post" action="{{ url_for('appointment_status', ap_id=a.id, action='cancel') }}" class="d-inline">
+          <button class="btn btn-sm btn-danger">ยกเลิก</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

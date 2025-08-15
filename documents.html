@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">เอกสารโครงงาน</h3>
+{% if current_user.role != 'advisor' %}
+<div class="card mb-3">
+  <div class="card-header">อัปโหลดเอกสาร</div>
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data">
+      <div class="row g-2">
+        <div class="col-md-3"><input class="form-control" type="number" name="project_id" placeholder="project_id" required></div>
+        <div class="col-md-3"><input class="form-control" type="text" name="chapter" placeholder="บทที่ 1" required></div>
+        <div class="col-md-3"><input class="form-control" type="file" name="file"></div>
+        <div class="col-md-3"><input class="form-control" type="url" name="file_link" placeholder="https://..."></div>
+      </div>
+      <button class="btn btn-success mt-2">อัปโหลด</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<table class="table table-bordered">
+  <thead><tr><th>เวลา</th><th>โครงงาน</th><th>บทที่</th><th>ไฟล์</th><th>ลิงก์</th><th>โดย</th></tr></thead>
+  <tbody>
+  {% for d in documents %}
+    <tr>
+      <td>{{ d.uploaded_at }}</td>
+      <td>{{ d.project_id }}</td>
+      <td>{{ d.chapter }}</td>
+      <td>{% if d.file_path %}<a href="{{ url_for('uploaded_file', filename=d.file_path) }}">ดาวน์โหลด</a>{% else %}-{% endif %}</td>
+      <td>{% if d.file_link %}<a href="{{ d.file_link }}" target="_blank">เปิดลิงก์</a>{% else %}-{% endif %}</td>
+      <td>{{ d.uploaded_by }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

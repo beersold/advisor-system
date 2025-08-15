@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">แดชบอร์ดอาจารย์</h3>
+<p>รายการนัดหมายที่เข้ามา</p>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>โครงงาน</th><th>นักศึกษา</th><th>วันเวลา</th><th>สถานะ</th><th>ดำเนินการ</th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.project_id }}</td>
+      <td>{{ a.student_id }}</td>
+      <td>{{ a.date }}</td>
+      <td><span class="badge bg-secondary">{{ a.status }}</span></td>
+      <td>
+        <form method="post" action="{{ url_for('appointment_status', ap_id=a.id, action='confirm') }}" class="d-inline">
+          <button class="btn btn-sm btn-success">ยืนยัน</button>
+        </form>
+        <form method="post" action="{{ url_for('appointment_status', ap_id=a.id, action='cancel') }}" class="d-inline">
+          <button class="btn btn-sm btn-danger">ยกเลิก</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

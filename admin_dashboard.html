@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">แดชบอร์ดผู้ดูแลระบบ</h3>
+<p>ผู้ใช้งานทั้งหมด</p>
+<table class="table table-hover">
+  <thead><tr><th>ID</th><th>ชื่อ</th><th>อีเมล</th><th>บทบาท</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.fullname }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.role }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="alert alert-info">ไปที่ <code>/seed</code> เพื่อสร้างบัญชีตัวอย่างและโปรเจกต์ตัวอย่าง</div>
+{% endblock %}
